@@ -3,6 +3,7 @@ module
 public import EthLib.Cryptography.Proofs.Merkle.Completeness
 public import EthLib.Cryptography.Proofs.Merkle.Binding
 public import EthLib.Cryptography.Proofs.Merkle.RandomOracle
+public import EthLib.Cryptography.Proofs.Merkle.RandomOracle40
 public import EthLib.Cryptography.Proofs.Merkle.Perfect
 
 /-!

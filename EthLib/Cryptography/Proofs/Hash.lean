@@ -7,6 +7,7 @@ public import EthLib.Cryptography.Proofs.Hash.CrcPolynomial
 public import EthLib.Cryptography.Proofs.Hash.Blake2b
 public import EthLib.Cryptography.Proofs.Hash.Keccak
 public import EthLib.Cryptography.Proofs.Hash.Keccak256
+public import EthLib.Cryptography.Proofs.Hash.Keccak320
 public import EthLib.Cryptography.Proofs.Hash.Keccak512
 public import EthLib.Cryptography.Proofs.Hash.KeccakHasher
 public import EthLib.Cryptography.Proofs.Hash.KeccakPermutation

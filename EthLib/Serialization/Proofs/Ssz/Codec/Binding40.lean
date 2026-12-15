@@ -21,8 +21,8 @@ and any 40-byte hash function `hash` (instantiated concretely to FIPS 202
    admissible values (`shape.wellFormed = .ok ()`, `Fits shape v`).
 2. `merkleLayout40_injective`: unhashed SSZ-40 layouts uniquely determine admissible,
    commitment-sized values for both `padded32` and `packed40`.
-3. `extractValueCollision40`: compact-tree executable 80-byte collision extractor
-   (never expands $2^{\text{depth}}$ zero subtrees).
+3. `extractValueCollision40` / `extractBytesCollision40`: constructive executable 80-byte
+   collision extractors over values and canonical SSZ byte encodings.
 4. `hashTreeRoot40_binding`: equal 40-byte roots imply `left = right` OR an explicit
    80-byte collision `(a, b)` returned by `extractValueCollision40`.
 5. `deserialize_hashTreeRoot40_binding`: distinct canonical SSZ byte encodings with
@@ -843,7 +843,8 @@ def findNestedCollision40 (rec : Desc → Value → Value → Option (ByteArray 
   | _, _ => none
 
 /-- Constructive executable 80-byte collision extractor for SSZ-40 values.
-Uses `CompactTree40`, so even lists with limit $2^{40}$ run in time linear in actual data. -/
+Uses `CompactTree40` at each tree level to avoid materializing empty zero subtrees
+during top-level tree descent (child roots are evaluated directly via `layoutChunks40At`). -/
 def extractValueCollision40At (mode : PackingMode) (hash : ByteArray → ByteArray) :
     Nat → Desc → Value → Value → Option (ByteArray × ByteArray)
   | 0, _, _, _ => none
@@ -1858,9 +1859,16 @@ theorem hashTreeRoot40_binding (mode : PackingMode) (hash : ByteArray → ByteAr
     exact .inr ⟨pair.1, pair.2, rfl,
       extractValueCollision40At_sound mode hash hw shape.nesting shape left right hcol⟩
 
+/-- Constructive byte-level 80-byte collision extractor for canonical SSZ encodings. -/
+def extractBytesCollision40 (mode : PackingMode) (hash : ByteArray → ByteArray)
+    (shape : Desc) (bs1 bs2 : Bytes) : Option (ByteArray × ByteArray) :=
+  match deserialize shape bs1, deserialize shape bs2 with
+  | .ok v1, .ok v2 => extractValueCollision40 mode hash shape v1 v2
+  | _, _ => none
+
 /-- **Canonical-bytes SSZ-40 constructive collision-resistance theorem**:
 Two canonical byte slices `bs1`, `bs2` accepted by `deserialize shape` with equal 40-byte
-SSZ root are byte-for-byte identical, OR `extractValueCollision40` constructively returns
+SSZ root are byte-for-byte identical, OR `extractBytesCollision40` constructively returns
 an explicit 80-byte collision in `hash`. -/
 theorem deserialize_hashTreeRoot40_binding (mode : PackingMode) (hash : ByteArray → ByteArray)
     (hw : Width40 hash) {shape : Desc} {bs1 bs2 : Bytes} {v1 v2 : Value} {root : Bytes}
@@ -1871,13 +1879,14 @@ theorem deserialize_hashTreeRoot40_binding (mode : PackingMode) (hash : ByteArra
     (r2 : hashTreeRoot40 mode hash shape v2 = .ok root) :
     bs1 = bs2 ∨
       ∃ a b : ByteArray,
-        extractValueCollision40 mode hash shape v1 v2 = some (a, b) ∧
+        extractBytesCollision40 mode hash shape bs1 bs2 = some (a, b) ∧
         Collision80 hash a b := by
   have f1 := fits_of_deserialize shape bs1 v1 d1
   have f2 := fits_of_deserialize shape bs2 v2 d2
-  rcases hashTreeRoot40_binding mode hash hw sound f1 f2 s1 s2 r1 r2 with rfl | hcol
+  rcases hashTreeRoot40_binding mode hash hw sound f1 f2 s1 s2 r1 r2 with rfl | ⟨a, b, hex, hcol⟩
   · exact .inl (deserialize_injective sound d1 d2)
-  · exact .inr hcol
+  · refine .inr ⟨a, b, ?_, hcol⟩
+    simp [extractBytesCollision40, d1, d2, hex]
 
 /-! ## Concrete Specializations for All 4 Configurations -/
 

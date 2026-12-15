@@ -80,6 +80,7 @@ public import EthLib.Serialization.Proofs.Ssz.Codec.Totality
 public import EthLib.Serialization.Proofs.Ssz.Codec.Uint
 public import EthLib.Serialization.Proofs.Ssz.Codec.WalkerClosure
 public import EthLib.Serialization.Proofs.Ssz.Codec.WalkerLaws
+public import EthLib.Serialization.Proofs.Ssz.Codec.Binding40
 public import EthLib.Serialization.Proofs.Ssz.Merkle.Authentication
 public import EthLib.Serialization.Proofs.Ssz.Merkle.Branch
 public import EthLib.Serialization.Proofs.Ssz.Merkle.CommitmentTree
@@ -102,6 +103,7 @@ public import EthLib.Serialization.Proofs.Ssz.Merkle.Singleton
 public import EthLib.Serialization.Proofs.Ssz.Merkle.Tree
 public import EthLib.Serialization.Proofs.Ssz.Merkle.Verify
 public import EthLib.Serialization.Proofs.Ssz.Merkle.Widths
+public import EthLib.Serialization.Proofs.Ssz.Merkle.CompactTree40
 public import EthLib.Serialization.Proofs.Ssz.Flat.Bounded
 public import EthLib.Serialization.Proofs.Ssz.Flat.Fold
 public import EthLib.Serialization.Proofs.Ssz.Flat.Walk
