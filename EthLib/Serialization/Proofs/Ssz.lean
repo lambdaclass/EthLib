@@ -17,6 +17,7 @@ public import EthLib.Serialization.Proofs.Ssz.Type.PathSteps
 public import EthLib.Serialization.Proofs.Ssz.Codec.Admits
 public import EthLib.Serialization.Proofs.Ssz.Codec.Aliases
 public import EthLib.Serialization.Proofs.Ssz.Codec.Binding
+public import EthLib.Serialization.Proofs.Ssz.Codec.Binding40
 public import EthLib.Serialization.Proofs.Ssz.Codec.BindingChildren
 public import EthLib.Serialization.Proofs.Ssz.Codec.BindingCongruence
 public import EthLib.Serialization.Proofs.Ssz.Codec.BindingDomain
@@ -105,6 +106,7 @@ public import EthLib.Serialization.Proofs.Ssz.Merkle.MultiproofSize
 public import EthLib.Serialization.Proofs.Ssz.Merkle.ProgressiveLevels
 public import EthLib.Serialization.Proofs.Ssz.Merkle.Singleton
 public import EthLib.Serialization.Proofs.Ssz.Merkle.Tree
+public import EthLib.Serialization.Proofs.Ssz.Codec.CompactTree40
 public import EthLib.Serialization.Proofs.Ssz.Merkle.Verify
 public import EthLib.Serialization.Proofs.Ssz.Merkle.Widths
 public import EthLib.Serialization.Proofs.Ssz.Flat.Bounded

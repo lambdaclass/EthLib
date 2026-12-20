@@ -18,6 +18,7 @@ public import EthLib.Serialization.Ssz.Codec.Proof
 public import EthLib.Serialization.Ssz.Merkle.Chunk
 public import EthLib.Serialization.Ssz.Merkle.Merkleize
 public import EthLib.Serialization.Ssz.Merkle.Tree
+public import EthLib.Serialization.Ssz.Codec.Scheme40
 public import EthLib.Serialization.Ssz.Merkle.Gindex
 public import EthLib.Serialization.Ssz.Merkle.Verify
 public import EthLib.Serialization.Ssz.Merkle.Branch
